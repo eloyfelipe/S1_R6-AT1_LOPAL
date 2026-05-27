@@ -1,56 +1,42 @@
-let personagem = [];
+let produto = [];
+let soma = 0;
 
-for (let i = 0; i < 1; i++) {
-    let nome
+for (let i = 0; i < 5; i++){
+    let nome; 
 
     while (true) {
-        nome = prompt("Digite o nome do seu personagem:");
-        if (nome.trim() === "") {
-            alert("Nome inválido.");
+        nome = prompt("Digite o nome desse produto:");
+       
+        if (nome.trim() == "") {
+            alert("Nome inválido!")
+        }else {
+            break; 
+        }
+    }
+
+    let preço;
+
+    while (true) {
+        preço = Number(prompt("Digite o preço desse produto:"));
+        if (isNaN(preço)) {
+            alert("Você não digitou o número!");
         } else {
-            break
+            break;
+        }
     }
-
-}
-
-}
-
-let obra;
-
-while (true) {
-    obra = prompt("Digite o nome da obra:");
-    if (obra.trim() === "") {
-        alert("Nome indisponivel.");
-    } else {
-        break;
+    produto [i] = {
+        nomeProduto:nome,
+        precoProduto:preço 
     }
 }
 
-let tipoDeObra;
+let mensagem = "===== Produto e custos =====\n\n";
 
-while (true) {
-    tipoDeObra = prompt("Digite o tipo da obra:");
-    if (tipoDeObra.trim() === "") {
-        alert("Tipo de obra inválido");
-    } else {
-        break;
-    }
-
-    personagem [i] = {
-    nomePersonagem: nome,
-    nomeObra: obra,
-    tipoObra: tipoDeObra,
-    
+for (let i = 0; i < produto.length; i++) {
+    mensagem += "Produto: " + produto[i].nomeProduto + "\n" 
+    mensagem += "Preço: " + produto[i].precoProduto + "\n";
+    mensagem += "-----------------------------\n";
+    soma += produto[i].precoProduto;
 }
-
-}
-
-let mensagem = "=== personagem ===\n\n";
-for (let i = 0; i < personagem.length; i++) {
-    mensagem += "Nome do personagem:" + personagem[i].nomePersonagem + "\n";
-    mensagem += "Nome da obra:" + personagem[i].nomeObra + "\n";
-    mensagem += "Tipo de obra:" + personagem[i].tipoObra + "\n";
-
-}
-
+mensagem += "Total: R$ " + soma.toFixed(2) + "\n";
 alert(mensagem);
