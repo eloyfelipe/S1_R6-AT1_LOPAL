@@ -5,7 +5,7 @@ for (let i = 0; i < 5; i++){
     let nome; 
 
     while (true) {
-        nome = prompt("Digite o nome desse produto:");
+        nome = prompt("Digite o nome do produto:");
        
         if (nome.trim() == "") {
             alert("Nome inválido!")
@@ -17,26 +17,36 @@ for (let i = 0; i < 5; i++){
     let preço;
 
     while (true) {
-        preço = Number(prompt("Digite o preço desse produto:"));
+        preço = Number(prompt("Digite o preço do produto:"));
         if (isNaN(preço)) {
-            alert("Você não digitou o número!");
+            alert("Você não digitou um número!");
         } else {
             break;
         }
     }
     produto [i] = {
         nomeProduto:nome,
-        precoProduto:preço 
+        preçoProduto:preço 
     }
 }
 
-let mensagem = "===== Produto e custos =====\n\n";
+let produtoBarato = produto[0];
 
 for (let i = 0; i < produto.length; i++) {
-    mensagem += "Produto: " + produto[i].nomeProduto + "\n" 
-    mensagem += "Preço: " + produto[i].precoProduto + "\n";
-    mensagem += "-----------------------------\n";
-    soma += produto[i].precoProduto;
+    soma += produto[i].preçoProduto;   
+    if (produto[i].preçoProduto < produtoBarato.preçoProduto) {
+        produtoBarato = produto[i];
+    }   
 }
-mensagem += "Total: R$ " + soma.toFixed(2) + "\n";
-alert(mensagem);
+
+let produtoCaro = produto[0];
+
+for (let i = 0; i < produto.length; i++) {
+    if (produto[i].preçoProduto > produtoCaro.preçoProduto) {
+        produtoCaro = produto[i];
+    }
+}
+
+
+alert(`O produto mais barato é ${produtoBarato.nomeProduto} e custa R$${produtoBarato.preçoProduto.toFixed(2)}`);
+alert(`O produto mais caro é ${produtoCaro.nomeProduto} e custa R$${produtoCaro.preçoProduto.toFixed(2)}`);
